@@ -1,0 +1,102 @@
+{
+  "name": "sq-palma",
+  "version": "0.1.0",
+  "description": "Cross-platform 3D AI Thinking & Agent State Hand Component Library (Core, Web Component, React, Vue, React Native) — Powered by Rive (GPU Canvas + AnimaScript + WGSL)",
+  "license": "MIT",
+  "homepage": "https://github.com/sanqiushili/sq-palma",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sanqiushili/sq-palma.git",
+    "directory": "packages/sq-palma"
+  },
+  "bugs": {
+    "url": "https://github.com/sanqiushili/sq-palma/issues"
+  },
+  "keywords": [
+    "rive",
+    "ai",
+    "agent",
+    "3d",
+    "hand",
+    "loading",
+    "thinking",
+    "react",
+    "vue",
+    "svelte",
+    "web-component",
+    "react-native",
+    "vercel-ai-sdk",
+    "wgsl",
+    "webgl2"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "./dist/register.js"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "sq-palma-assets": "./bin/copy-assets.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./element": {
+      "types": "./dist/register.d.ts",
+      "import": "./dist/register.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js"
+    },
+    "./vue": {
+      "types": "./dist/vue/index.d.ts",
+      "import": "./dist/vue/index.js"
+    },
+    "./react-native": {
+      "types": "./dist/react-native/index.d.ts",
+      "import": "./dist/react-native/index.js"
+    },
+    "./assets/*": "./assets/*"
+  },
+  "files": [
+    "dist",
+    "assets",
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@rive-app/webgl2": "^2.42.0"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0",
+    "vue": ">=3.3.0",
+    "react-native": ">=0.72.0",
+    "rive-react-native": ">=9.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": { "optional": true },
+    "react-dom": { "optional": true },
+    "vue": { "optional": true },
+    "react-native": { "optional": true },
+    "rive-react-native": { "optional": true }
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0",
+    "vue": "^3.5.13",
+    "typescript": "^5.7.0"
+  }
+}

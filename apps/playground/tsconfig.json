@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "paths": {
+      "sq-palma/react": ["../../packages/sq-palma/src/react/index.ts"],
+      "sq-palma": ["../../packages/sq-palma/src/index.ts"]
+    }
+  },
+  "include": ["src", "../../packages/sq-palma/src/react", "../../packages/sq-palma/src/*.ts"]
+}

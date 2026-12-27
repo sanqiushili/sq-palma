@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sq-palma-hand",
+  "type": "registry:component",
+  "title": "SQ-Palma 3D AI Hand",
+  "description": "Cross-platform 3D AI Thinking & Agent State Hand powered by Rive (signed sq_palma.riv + GPU Canvas + AnimaScript + WGSL). Single npm package `sq-palma` (Core, Web Component, React, Vue, React Native) plus SwiftPM, Flutter, and Android Compose packages.",
+  "homepage": "https://rivecn.com/courses",
+  "dependencies": ["sq-palma"],
+  "files": [
+    {
+      "path": "components/ui/palma-hand.tsx",
+      "type": "registry:component",
+      "target": "components/ui/palma-hand.tsx"
+    }
+  ]
+}

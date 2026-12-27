@@ -1,0 +1,29 @@
+{
+  "name": "sq-palma-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "SQ-Palma — Cross-Platform 3D AI Thinking State Hand Component Library built with Rive (GPU Canvas + AnimaScript + WGSL)",
+  "homepage": "https://github.com/sanqiushili/sq-palma",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sanqiushili/sq-palma.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sanqiushili/sq-palma/issues"
+  },
+  "browserslist": [
+    "last 2 Chrome versions",
+    "last 2 Safari versions",
+    "last 2 Firefox versions"
+  ],
+  "scripts": {
+    "dev": "pnpm --filter @sq-palma/playground dev",
+    "build": "pnpm --filter sq-palma build && pnpm --filter @sq-palma/playground build",
+    "build:hand": "/Applications/Blender.app/Contents/MacOS/Blender --background --python blender/import_ideogram_hand.py && cp rive-project/assets/hand.hbin apps/playground/public/hand.hbin && cp rive-project/assets/hand.hbin packages/sq-palma/assets/hand.hbin",
+    "rive:verify": "rive rive-project --verify",
+    "rive:test": "rive rive-project --test",
+    "rive:qa": "python3 blender/render_qa_sheet.py",
+    "rive:publish": "rive rive-project --publish=local --output-dir=apps/playground/public && cp apps/playground/public/sq_palma.riv packages/sq-palma/assets/sq_palma.riv && cp apps/playground/public/sq_palma.riv packages/swift/Sources/SQPalma/Resources/sq_palma.riv && cp apps/playground/public/sq_palma.riv packages/flutter/assets/sq_palma.riv && cp apps/playground/public/sq_palma.riv packages/android/sq-palma/src/main/res/raw/sq_palma.riv"
+  }
+}

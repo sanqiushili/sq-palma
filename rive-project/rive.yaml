@@ -1,0 +1,11 @@
+name: sq_palma
+main: Palma
+scripting: wasm
+wasmSimd: on
+artboard:
+  width: 512
+  height: 512
+  background: "#000000"
+logs:
+  file: build/rive.log
+  problems: build/problems.log
