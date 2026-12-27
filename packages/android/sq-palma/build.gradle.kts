@@ -47,7 +47,7 @@ afterEvaluate {
                 from(components["release"])
                 groupId = "com.sqpalma"
                 artifactId = "sq-palma"
-                version = "0.1.0"
+                version = "0.1.1"
             }
         }
     }

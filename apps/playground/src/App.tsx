@@ -358,7 +358,7 @@ export function StatusBadge() {
         <div className="topbar-inner">
           <a href="#top" className="brand">
             <span className="brand-name">SQ-Palma</span>
-            <span className="brand-version">v0.1.0</span>
+            <span className="brand-version">v0.1.1</span>
           </a>
 
           <nav className="topbar-nav" aria-label="主导航">

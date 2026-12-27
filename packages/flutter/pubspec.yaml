@@ -1,6 +1,6 @@
 name: sq_palma
 description: SQ-Palma 3D AI Thinking & Agent State Hand Widget for Flutter (experimental) — Powered by Rive (GPU Canvas + AnimaScript + WGSL).
-version: 0.1.0
+version: 0.1.1
 homepage: https://rivecn.com/courses
 
 environment:

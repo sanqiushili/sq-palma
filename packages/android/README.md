@@ -8,7 +8,7 @@ Android Jetpack Compose 库模块，内置已签名的 `res/raw/sq_palma.riv` �
 
 ```kotlin
 dependencies {
-    implementation("com.github.sanqiushili:sq-palma:0.1.0")
+    implementation("com.github.sanqiushili:sq-palma:0.1.1")
 }
 ```
 

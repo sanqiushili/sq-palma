@@ -7,7 +7,7 @@ iOS / macOS SwiftUI 封装包，内置已签名的 `sq_palma.riv`（`Bundle.modu
 在 Xcode 中选择 **File → Add Package Dependencies…**，输入本仓库 Git 地址并选择 `SQPalma`；或在 `Package.swift` 中添加依赖：
 
 ```swift
-.package(url: "https://github.com/sanqiushili/sq-palma.git", from: "0.1.0")
+.package(url: "https://github.com/sanqiushili/sq-palma.git", from: "0.1.1")
 ```
 
 ## 使用
