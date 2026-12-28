@@ -345,7 +345,7 @@ export const MESSAGES: Record<Locale, LocaleMessages> = {
     course: {
       eyebrow: "Rive Chinese Series Course",
       title: "Want to learn how to use Rive?",
-      lede: "SQ-Palma is the open-source capstone of the course — covering state machines, Data Binding, scripting, and AI-assisted workflows.",
+      lede: "RiveCN is China's largest Rive community. Its beginner-friendly series — retweeted and liked by Rive's CEO — covers state machines, Data Binding, scripting, and AI collaboration from start to finish.",
       cta: "View Curriculum",
       modules: [
         {
@@ -577,7 +577,7 @@ export const MESSAGES: Record<Locale, LocaleMessages> = {
     course: {
       eyebrow: "Rive 零基础中文系列课",
       title: "想学会怎么用 Rive？",
-      lede: "SQ-Palma 是系列课的开源工程项目，完整覆盖从零基础状态机到数据绑定、脚本、AI 协作的全流程课程。",
+      lede: "RiveCN 是中国最大的 Rive 兴趣社区，旗下零基础系列课，Rive CEO 转发点赞，完整覆盖从零基础状态机到数据绑定、脚本、AI 协作的全流程课程。",
       cta: "查看课程大纲",
       modules: [
         {
@@ -809,7 +809,7 @@ export const MESSAGES: Record<Locale, LocaleMessages> = {
     course: {
       eyebrow: "Rive 中国語シリーズ講座",
       title: "この 3D シェーダーとインタラクションをゼロから作るには？",
-      lede: "SQ-Palma は講座のオープンソース実例。ステートマシンから AnimaScript・WGSL カスタムシェーダーまで網羅しています。",
+      lede: "RiveCN は中国最大の Rive コミュニティ。Rive CEO もシェア・いいねした初心者向けシリーズ講座で、ステートマシンからデータバインディング、スクリプト、AI 協業まで網羅しています。",
       cta: "カリキュラムを見る",
       modules: [
         {
@@ -1041,7 +1041,7 @@ export const MESSAGES: Record<Locale, LocaleMessages> = {
     course: {
       eyebrow: "Rive 중국어 시리즈 강의",
       title: "이 3D 셰이더와 인터랙션을 처음부터 만들어보고 싶나요?",
-      lede: "SQ-Palma는 강의의 오픈소스 예제입니다. 상태 머신, Data Binding, AnimaScript, 커스텀 WGSL 셰이더까지 모두 다룹니다.",
+      lede: "RiveCN은 중국 최대 Rive 커뮤니티입니다. Rive CEO가 리트윗하고 좋아요를 누른 입문 시리즈 강의로, 상태 머신부터 데이터 바인딩, 스크립팅, AI 협업까지 모두 다룹니다.",
       cta: "커리큘럼 보기",
       modules: [
         {
@@ -1274,7 +1274,7 @@ export const MESSAGES: Record<Locale, LocaleMessages> = {
     course: {
       eyebrow: "Curso de Rive en chino",
       title: "¿Quieres crear estos shaders 3D en Rive desde cero?",
-      lede: "SQ-Palma es el proyecto abierto del curso: máquinas de estado, Data Binding, AnimaScript y shaders WGSL.",
+      lede: "RiveCN es la comunidad Rive más grande de China. Su curso para principiantes — compartido y recomendado por el CEO de Rive — cubre máquinas de estado, Data Binding, scripts y colaboración con IA.",
       cta: "Ver temario",
       modules: [
         {
@@ -1507,7 +1507,7 @@ export const MESSAGES: Record<Locale, LocaleMessages> = {
     course: {
       eyebrow: "Cours Rive en chinois",
       title: "Envie de créer ces shaders 3D Rive de zéro ?",
-      lede: "SQ-Palma est le projet open source du cours : machines d’état, Data Binding, AnimaScript et shaders WGSL.",
+      lede: "RiveCN est la plus grande communauté Rive en Chine. Sa série débutant — partagée et aimée par le PDG de Rive — couvre machines d’état, Data Binding, scripts et collaboration IA.",
       cta: "Voir le programme",
       modules: [
         {
