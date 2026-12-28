@@ -1018,11 +1018,8 @@ export function StatusBadge() {
           <p className="course-lede">{t.course.lede}</p>
 
           <div className="course-grid">
-            {t.course.modules.map((mod, idx) => (
-              <div
-                key={mod.step}
-                className={`course-card ${idx === 0 ? "featured" : ""}`}
-              >
+            {t.course.modules.map((mod) => (
+              <div key={mod.step} className="course-card">
                 <span className="course-step">{mod.step}</span>
                 <div className="course-card-title">{mod.title}</div>
                 <p className="course-card-desc">{mod.desc}</p>
