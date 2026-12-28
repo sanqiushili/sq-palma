@@ -13,78 +13,65 @@ import {
   Check,
   Copy,
   Download,
+  Globe,
   Moon,
   Pause,
   Play,
   Sun,
 } from "lucide-react";
+import {
+  detectInitialLocale,
+  LOCALES,
+  MESSAGES,
+  persistLocale,
+  syncDocumentSeo,
+  type Locale,
+} from "./i18n";
 
 const COURSE_URL = "https://rivecn.com/courses";
 const GITHUB_URL = "https://github.com/sanqiushili/sq-palma";
 
 const SWATCHES = [
-  { hex: "#2AC9FF", name: "Glitter Cyan" },
-  { hex: "#FF2BB8", name: "Glitter Pink" },
-  { hex: "#22D468", name: "Glitter Mint" },
-  { hex: "#FF4D94", name: "Candy Pink" },
-  { hex: "#FF4524", name: "Persimmon Jelly" },
-  { hex: "#FFC83D", name: "Sunny Clay" },
-  { hex: "#9BF24B", name: "Cathode Lime" },
-  { hex: "#A8EA3A", name: "Toon Acid" },
-  { hex: "#5BA8FF", name: "Aurora Blue" },
-  { hex: "#EAEBE8", name: "Clay Blank" },
+  { hex: "#2AC9FF", name: "#2AC9FF" },
+  { hex: "#FF2BB8", name: "#FF2BB8" },
+  { hex: "#22D468", name: "#22D468" },
+  { hex: "#FF4D94", name: "#FF4D94" },
+  { hex: "#FF4524", name: "#FF4524" },
+  { hex: "#FFC83D", name: "#FFC83D" },
+  { hex: "#9BF24B", name: "#9BF24B" },
+  { hex: "#A8EA3A", name: "#A8EA3A" },
+  { hex: "#5BA8FF", name: "#5BA8FF" },
+  { hex: "#EAEBE8", name: "#EAEBE8" },
 ];
 
 interface HeroPillState {
   state: PalmaState;
-  label: string;
-  text: string;
   shimmer: boolean;
   autoPlay: boolean;
 }
 
 const HERO_PILL_STATES: HeroPillState[] = [
-  { state: "listening", label: "Listening", text: "Agent listening...", shimmer: true, autoPlay: true },
-  { state: "queued", label: "Queued", text: "Queued...", shimmer: true, autoPlay: true },
-  { state: "thinking", label: "Thinking", text: "Thinking...", shimmer: true, autoPlay: true },
-  { state: "searching", label: "Searching", text: "Searching...", shimmer: true, autoPlay: true },
-  { state: "tool", label: "Working", text: "Working...", shimmer: true, autoPlay: true },
-  { state: "streaming", label: "Writing", text: "Writing...", shimmer: true, autoPlay: true },
-  { state: "approval", label: "Approval", text: "Needs approval...", shimmer: true, autoPlay: true },
-  { state: "done", label: "Done", text: "Done", shimmer: false, autoPlay: true },
-  { state: "error", label: "Error", text: "Something went wrong", shimmer: false, autoPlay: false },
+  { state: "listening", shimmer: true, autoPlay: true },
+  { state: "queued", shimmer: true, autoPlay: true },
+  { state: "thinking", shimmer: true, autoPlay: true },
+  { state: "searching", shimmer: true, autoPlay: true },
+  { state: "tool", shimmer: true, autoPlay: true },
+  { state: "streaming", shimmer: true, autoPlay: true },
+  { state: "approval", shimmer: true, autoPlay: true },
+  { state: "done", shimmer: false, autoPlay: true },
+  { state: "error", shimmer: false, autoPlay: false },
 ];
 
 const AUTO_SEQUENCE = HERO_PILL_STATES.filter((s) => s.autoPlay);
 
-const COURSE_MODULES = [
-  {
-    step: "01",
-    title: "状态机 & Data Binding",
-    desc: "从零掌握 Rive 视图模型、枚举绑定与丝滑状态切换，直接对接 React / 原生端。",
-    featured: true,
-  },
-  {
-    step: "02",
-    title: "AnimaScript (Wasm)",
-    desc: "使用新一代脚本系统驱动单骨骼加载、四元数 Crossfade 融合与实时交互。",
-    featured: false,
-  },
-  {
-    step: "03",
-    title: "WGSL 自定义着色器",
-    desc: "亲手编写热成像、磨砂果冻、星闪、卡通描边等 15 套设计师级实时材质。",
-    featured: false,
-  },
-];
-
 export default function App() {
+  const [locale, setLocale] = useState<Locale>(() => detectInitialLocale());
   const [pkgMgr, setPkgMgr] = useState<"npm" | "pnpm">("npm");
 
   // Shared material & theme state across Hero Agent Window and 3D Studio
-  const [material, setMaterial] = useState<PalmaMaterial>("thermal");
-  const [color, setColor] = useState<string>("#E7E8E2");
-  const [stageTheme, setStageTheme] = useState<"dark" | "light">("dark");
+  const [material, setMaterial] = useState<PalmaMaterial>("sunset");
+  const [color, setColor] = useState<string>("#FF8A24");
+  const [stageTheme, setStageTheme] = useState<"dark" | "light">("light");
   const [engineMode, setEngineMode] = useState<PalmaEngineMode>("hbin-preview");
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
@@ -104,6 +91,18 @@ export default function App() {
   const [nativePlatform, setNativePlatform] = useState<
     "swiftui" | "android" | "flutter" | "rn"
   >("swiftui");
+
+  const t = MESSAGES[locale];
+
+  // Sync <html lang>, title, meta description, canonical, og:* & twitter:* on locale change
+  useEffect(() => {
+    syncDocumentSeo(locale);
+  }, [locale]);
+
+  const handleLocaleChange = (nextLocale: Locale) => {
+    setLocale(nextLocale);
+    persistLocale(nextLocale);
+  };
 
   // Raise WebGL budget so Hero pill + Studio hand + 3 size-strip hands never evict each other
   useEffect(() => {
@@ -143,6 +142,9 @@ export default function App() {
     [material]
   );
 
+  const currentStudioCopy = t.states[studioState];
+  const currentMaterialCopy = t.materials[material];
+
   const installCmd =
     pkgMgr === "npm" ? "npm i sq-palma" : "pnpm add sq-palma";
 
@@ -150,7 +152,7 @@ export default function App() {
     setMaterial(nextMat);
     const meta = PALMA_MATERIALS.find((m) => m.id === nextMat);
     if (meta) {
-      setStageTheme(meta.preferredCanvas);
+      setStageTheme(nextMat === "sunset" ? "light" : meta.preferredCanvas);
       setColor(meta.defaultColor);
     }
   };
@@ -181,8 +183,8 @@ export default function App() {
 
     return `import { PalmaHand } from "sq-palma/react";
 
-// 单包多入口：默认运行签名版 sq_palma.riv（Rive GPU Canvas + AnimaScript + WGSL）
-// 自动内置 fallback hand.hbin 与贴图，无需手动拷贝至 public/
+${t.code.comments.reactLine1}
+${t.code.comments.reactLine2}
 export function StatusBadge() {
   return (
     <PalmaHand
@@ -197,6 +199,8 @@ ${propsLines.join("\n")}
     intensity,
     followCursor,
     currentMaterialMeta.supportsColor,
+    t.code.comments.reactLine1,
+    t.code.comments.reactLine2,
   ]);
 
   const vercelSnippet = `import { useChat } from "@ai-sdk/react";
@@ -225,7 +229,7 @@ export function AgentStatusBar({
   return <PalmaHand state={handState} size={48} />;
 }`;
 
-  const vueSnippet = `<!-- npm i sq-palma -->
+  const vueSnippet = `<!-- ${t.code.comments.vueLine1} -->
 <script setup lang="ts">
 import { ref } from "vue";
 import { PalmaHand, type PalmaState } from "sq-palma/vue";
@@ -243,7 +247,7 @@ const state = ref<PalmaState>("${studioState}");
   />
 </template>`;
 
-  const webComponentSnippet = `<!-- npm i sq-palma — 零框架依赖，通吃 HTML / Svelte / Astro / Solid -->
+  const webComponentSnippet = `<!-- ${t.code.comments.webLine1} -->
 <script type="module">
   import "sq-palma/element";
 </script>
@@ -255,11 +259,11 @@ const state = ref<PalmaState>("${studioState}");
   size="72"${followCursor ? "\n  follow-cursor" : ""}
 ></sq-palma-hand>
 
-<!-- 导出原生端或 CDN 签名 .riv： -->
+<!-- ${t.code.comments.webLine2} -->
 <!-- $ npx sq-palma-assets ios/Resources --riv-only -->`;
 
   const nativeSnippets: Record<"swiftui" | "android" | "flutter" | "rn", string> = {
-    swiftui: `// SwiftPM（experimental）：添加仓库后内置 sq_palma.riv，无需手动拖文件
+    swiftui: `${t.code.comments.swiftLine1}
 import SwiftUI
 import SQPalma
 
@@ -273,7 +277,7 @@ struct StatusBadge: View {
         )
     }
 }`,
-    android: `// Gradle / JitPack（experimental）：内置 res/raw/sq_palma.riv
+    android: `${t.code.comments.androidLine1}
 import androidx.compose.ui.unit.dp
 import com.sqpalma.PalmaHand
 import com.sqpalma.PalmaMaterial
@@ -288,7 +292,7 @@ fun StatusBadge() {
         size = 72.dp
     )
 }`,
-    flutter: `// pubspec.yaml 引入 packages/flutter（experimental）：内置 assets/sq_palma.riv
+    flutter: `${t.code.comments.flutterLine1}
 import 'package:sq_palma/sq_palma.dart';
 
 const PalmaHand(
@@ -297,7 +301,7 @@ const PalmaHand(
   intensity: ${intensity.toFixed(2)},
   size: 72,
 );`,
-    rn: `// npm i sq-palma（experimental）+ npx sq-palma-assets ios/Resources --riv-only
+    rn: `${t.code.comments.rnLine1}
 import { PalmaHand } from "sq-palma/react-native";
 
 export function StatusBadge() {
@@ -361,15 +365,15 @@ export function StatusBadge() {
             <span className="brand-version">v0.1.1</span>
           </a>
 
-          <nav className="topbar-nav" aria-label="主导航">
+          <nav className="topbar-nav" aria-label={t.nav.ariaLabel}>
             <a className="nav-link" href="#demo">
-              演示
+              {t.nav.demo}
             </a>
             <a className="nav-link" href="#studio">
-              实验室
+              {t.nav.studio}
             </a>
             <a className="nav-link nav-hide-sm" href="#code">
-              接入
+              {t.nav.integration}
             </a>
             <a
               className="nav-link nav-hide-sm"
@@ -377,35 +381,52 @@ export function StatusBadge() {
               target="_blank"
               rel="noreferrer"
             >
-              <span>GitHub</span>
+              <span>{t.nav.github}</span>
               <ArrowUpRight size={13} />
             </a>
             <a
-              className="nav-link"
+              className="nav-link nav-hide-sm"
               href={COURSE_URL}
               target="_blank"
               rel="noreferrer"
             >
-              <span>Rive 中文课</span>
+              <span>{t.nav.course}</span>
               <ArrowUpRight size={13} />
             </a>
+            <label className="lang-select-wrap" title={t.nav.languageLabel}>
+              <Globe size={13} aria-hidden="true" />
+              <select
+                className="lang-select"
+                value={locale}
+                aria-label={t.nav.languageLabel}
+                onChange={(e) => handleLocaleChange(e.target.value as Locale)}
+              >
+                {LOCALES.map((item) => (
+                  <option key={item.code} value={item.code}>
+                    {item.nativeName}
+                  </option>
+                ))}
+              </select>
+            </label>
           </nav>
         </div>
       </header>
 
       <main className="container">
-        {/* Section 1: Hero + Live Mini AI Agent Window */}
+        {/* Section 1: Hero + Live Floating AI Status Pill */}
         <section id="demo" className="hero">
           <h1 className="hero-title">
-            让 AI 的思考，
+            {t.hero.titleLine1}
             <br />
-            拥有具象的 <em>gesture</em> 与温度
+            {t.hero.titleLine2Before}
+            <em>{t.hero.titleAccent}</em>
+            {t.hero.titleLine2After}
           </h1>
 
           <p className="hero-sub">
-            100% 基于 <strong>Rive</strong>（GPU Canvas · AnimaScript · WGSL）的
-            3D 右手 AI 状态组件库。单骨骼 10 大 Agent 状态丝滑融合，15
-            套材质一键换肤。
+            {t.hero.subBeforeRive}
+            <strong>Rive</strong>
+            {t.hero.subAfterRive}
           </p>
 
           <div className="hero-actions">
@@ -420,22 +441,20 @@ export function StatusBadge() {
                   onClick={() =>
                     setPkgMgr((m) => (m === "npm" ? "pnpm" : "npm"))
                   }
-                  title="点击切换 npm / pnpm"
+                  title={t.hero.togglePkgTitle}
                 >
                   {pkgMgr}
                 </button>
                 <span>
-                  {pkgMgr === "npm"
-                    ? "i sq-palma"
-                    : "add sq-palma"}
+                  {pkgMgr === "npm" ? "i sq-palma" : "add sq-palma"}
                 </span>
               </span>
               <button
                 type="button"
                 className="pill-copy-btn"
                 onClick={() => copyText("install", installCmd)}
-                aria-label="复制安装命令"
-                title="复制安装命令"
+                aria-label={t.hero.copyInstallAria}
+                title={t.hero.copyInstallAria}
               >
                 {copiedId === "install" ? (
                   <Check size={13} />
@@ -446,28 +465,28 @@ export function StatusBadge() {
             </div>
 
             <a className="btn-primary" href="#studio">
-              材质实验室
+              {t.hero.ctaStudio}
             </a>
           </div>
 
           {/* Ultra-Minimal Floating AI Status Pill Stage */}
-          <div className={`pill-stage ${stageTheme}`} aria-label="AI 状态胶囊演示">
+          <div className={`pill-stage ${stageTheme}`} aria-label={t.hero.pillStageAria}>
             <div className="pill-stage-tools">
               <button
                 type="button"
                 className="stage-icon-btn"
                 onClick={() => setAutoPlay((p) => !p)}
-                aria-label={autoPlay ? "暂停自动切换" : "继续自动切换"}
-                title={autoPlay ? "暂停" : "自动轮播"}
+                aria-label={autoPlay ? t.hero.pauseLabel : t.hero.playLabel}
+                title={autoPlay ? t.hero.pauseLabel : t.hero.playLabel}
               >
                 {autoPlay ? <Pause size={13} /> : <Play size={13} />}
               </button>
               <button
                 type="button"
                 className="stage-icon-btn"
-                onClick={() => setStageTheme((t) => (t === "dark" ? "light" : "dark"))}
-                aria-label={stageTheme === "dark" ? "切换到浅色背景" : "切换到深色背景"}
-                title={stageTheme === "dark" ? "浅色背景" : "深色背景"}
+                onClick={() => setStageTheme((tVal) => (tVal === "dark" ? "light" : "dark"))}
+                aria-label={stageTheme === "dark" ? t.hero.toLightAria : t.hero.toDarkAria}
+                title={stageTheme === "dark" ? t.hero.toLightTitle : t.hero.toDarkTitle}
               >
                 {stageTheme === "dark" ? <Sun size={13} /> : <Moon size={13} />}
               </button>
@@ -477,7 +496,7 @@ export function StatusBadge() {
               type="button"
               className="ai-status-pill"
               onClick={handleHeroAdvance}
-              title="点击切换下一个状态"
+              title={t.hero.pillAdvanceTitle}
             >
               <span className="ai-pill-hand">
                 <PalmaHand
@@ -489,18 +508,19 @@ export function StatusBadge() {
                   followCursor={false}
                   freezeWhenIdle={false}
                   loopOneShot={false}
+                  ariaLabel={t.states[heroState].name}
                   onEngineChange={setEngineMode}
                 />
               </span>
               <span
                 className={`shimmer-text ${currentHeroPill.shimmer ? "is-shimmer" : "is-settled"}`}
               >
-                {currentHeroPill.text}
+                {t.states[heroState].pillText}
               </span>
             </button>
           </div>
 
-          <div className="pill-dots-nav" role="tablist" aria-label="切换展示状态">
+          <div className="pill-dots-nav" role="tablist" aria-label={t.hero.pillTabsAria}>
             {HERO_PILL_STATES.map((item) => {
               const isActive = item.state === heroState;
               return (
@@ -512,7 +532,7 @@ export function StatusBadge() {
                   className={`pill-nav-btn ${isActive ? "active" : ""}`}
                   onClick={() => handleHeroPick(item.state)}
                 >
-                  {item.label}
+                  {t.states[item.state].name}
                 </button>
               );
             })}
@@ -525,27 +545,26 @@ export function StatusBadge() {
             rel="noreferrer"
           >
             <span className="hero-meta-dot" aria-hidden="true" />
-            <span>《Rive 零基础中文系列课》开源标杆项目</span>
+            <span>{t.hero.courseLink}</span>
             <ArrowUpRight size={13} />
           </a>
         </section>
 
         {/* Section 2: Hairline /figures-style 3D Studio */}
-        <section id="studio" className="studio-section" aria-label="3D 材质与姿态实验室">
+        <section id="studio" className="studio-section" aria-label={t.studio.ariaLabel}>
           <div className="section-head">
-            <div className="eyebrow">Playground</div>
+            <div className="eyebrow">{t.studio.eyebrow}</div>
             <h2 className="section-h2">
-              全部 10 种状态与 15 套 <em>materials</em>
+              {t.studio.titleBefore}
+              <em>{t.studio.titleAccent}</em>
+              {t.studio.titleAfter}
             </h2>
-            <p className="section-lede">
-              左侧切换手势姿态，下方实时更换着色器皮肤；所选材质会同步应用于上方 AI
-              工作窗口。
-            </p>
+            <p className="section-lede">{t.studio.lede}</p>
           </div>
 
           <div className="studio-layout">
-            {/* Left Vertical State Rail */}
-            <aside className="state-rail" aria-label="AI 状态列表">
+            {/* Left Vertical State Rail — Pure Localized Labels */}
+            <aside className="state-rail" aria-label={t.studio.stateRailAria}>
               {PALMA_STATES.map((s) => {
                 const isActive = studioState === s.id;
                 return (
@@ -560,9 +579,8 @@ export function StatusBadge() {
                   >
                     <span className="rail-left">
                       <span className="rail-idx">0{s.index}</span>
-                      <span className="rail-label">{s.label}</span>
+                      <span className="rail-label">{t.states[s.id].name}</span>
                     </span>
-                    <span className="rail-zh">{s.zhLabel}</span>
                   </button>
                 );
               })}
@@ -577,19 +595,19 @@ export function StatusBadge() {
                   <div className="stage-status">
                     <span>0{currentStudioMeta.index}</span>
                     <span>/</span>
-                    <strong>{currentStudioMeta.label.toUpperCase()}</strong>
+                    <strong>{currentStudioCopy.name}</strong>
                     <span>·</span>
-                    <span>{currentStudioMeta.gesture}</span>
+                    <span>{currentStudioCopy.gesture}</span>
                   </div>
 
                   <button
                     type="button"
                     className="stage-theme-btn"
                     onClick={() =>
-                      setStageTheme((t) => (t === "dark" ? "light" : "dark"))
+                      setStageTheme((tVal) => (tVal === "dark" ? "light" : "dark"))
                     }
                     aria-label={
-                      stageTheme === "dark" ? "切换到浅色画布" : "切换到纯黑画布"
+                      stageTheme === "dark" ? t.studio.toLightAria : t.studio.toDarkAria
                     }
                   >
                     {stageTheme === "dark" ? (
@@ -597,7 +615,9 @@ export function StatusBadge() {
                     ) : (
                       <Moon size={13} />
                     )}
-                    <span>{stageTheme === "dark" ? "浅色画布" : "纯黑画布"}</span>
+                    <span>
+                      {stageTheme === "dark" ? t.studio.toLightBtn : t.studio.toDarkBtn}
+                    </span>
                   </button>
                 </div>
 
@@ -611,18 +631,19 @@ export function StatusBadge() {
                     followCursor={followCursor}
                     freezeWhenIdle={false}
                     loopOneShot={loopOneShot}
+                    ariaLabel={currentStudioCopy.name}
                   />
                   <p className="stage-caption">
                     {followCursor
                       ? material === "thermal"
-                        ? "移动鼠标体验 3D 视差与热成像涟漪"
-                        : "移动鼠标体验 3D 视差"
-                      : currentStudioMeta.description}
+                        ? t.studio.captionParallaxThermal
+                        : t.studio.captionParallax
+                      : currentStudioCopy.description}
                   </p>
                 </div>
 
                 <div className="stage-footer">
-                  <span className="stage-footer-label">小尺寸剪影实测</span>
+                  <span className="stage-footer-label">{t.studio.sizeStripLabel}</span>
                   <div className="size-strip">
                     {[32, 48, 72].map((sz) => (
                       <div className="size-item" key={sz}>
@@ -635,6 +656,7 @@ export function StatusBadge() {
                           followCursor={false}
                           freezeWhenIdle={false}
                           loopOneShot={loopOneShot}
+                          ariaLabel={currentStudioCopy.name}
                         />
                         <span>{sz}px</span>
                       </div>
@@ -646,10 +668,8 @@ export function StatusBadge() {
               {/* Horizontal 5x3 Material & Tuning Card */}
               <div className="mat-panel">
                 <div className="ctrl-head">
-                  <span className="ctrl-label">WGSL 材质 · 15 Presets</span>
-                  <span className="ctrl-meta">
-                    {currentMaterialMeta.label} · {currentMaterialMeta.zhLabel}
-                  </span>
+                  <span className="ctrl-label">{t.studio.materialHeading}</span>
+                  <span className="ctrl-meta">{currentMaterialCopy.name}</span>
                 </div>
 
                 <div className="material-grid">
@@ -657,12 +677,11 @@ export function StatusBadge() {
                     <button
                       key={m.id}
                       type="button"
-                      title={m.description}
+                      title={t.materials[m.id].name}
                       className={`mat-btn ${material === m.id ? "active" : ""}`}
                       onClick={() => handleMaterialPick(m.id)}
                     >
-                      <span className="mat-en">{m.label}</span>
-                      <span className="mat-zh">{m.zhLabel}</span>
+                      <span className="mat-en">{t.materials[m.id].name}</span>
                     </button>
                   ))}
                 </div>
@@ -670,9 +689,11 @@ export function StatusBadge() {
                 <div className="tuning-bar">
                   <div className="tuning-group tuning-colors">
                     <span className="tuning-label">
-                      调色{" "}
+                      {t.studio.colorLabel}{" "}
                       <span className="tuning-meta">
-                        {currentMaterialMeta.supportsColor ? color : "固定原色"}
+                        {currentMaterialMeta.supportsColor
+                          ? color
+                          : t.studio.fixedColorLabel}
                       </span>
                     </span>
                     <div
@@ -685,7 +706,7 @@ export function StatusBadge() {
                           key={sw.hex}
                           type="button"
                           title={sw.name}
-                          aria-label={`选择颜色 ${sw.name}`}
+                          aria-label={sw.hex}
                           className={`swatch ${
                             color.toLowerCase() === sw.hex.toLowerCase()
                               ? "active"
@@ -695,16 +716,16 @@ export function StatusBadge() {
                           onClick={() => setColor(sw.hex)}
                         />
                       ))}
-                      <label className="color-picker-btn" title="自定义任意颜色">
+                      <label className="color-picker-btn" title={t.studio.customColorTitle}>
                         <span
                           className="color-picker-dot"
                           style={{ background: color }}
                         />
-                        <span>自定义</span>
+                        <span>{t.studio.customColor}</span>
                         <input
                           type="color"
                           value={color}
-                          aria-label="自定义颜色"
+                          aria-label={t.studio.customColorAria}
                           onChange={(e) => setColor(e.target.value.toUpperCase())}
                         />
                       </label>
@@ -713,7 +734,7 @@ export function StatusBadge() {
 
                   <div className="tuning-group tuning-slider">
                     <div className="tuning-slider-head">
-                      <span className="tuning-label">强度 / 节奏</span>
+                      <span className="tuning-label">{t.studio.intensityLabel}</span>
                       <span className="tuning-meta">
                         {Math.round(intensity * 100)}%
                       </span>
@@ -725,7 +746,7 @@ export function StatusBadge() {
                       max={1}
                       step={0.05}
                       value={intensity}
-                      aria-label="强度与节奏"
+                      aria-label={t.studio.intensityAria}
                       onChange={(e) => setIntensity(parseFloat(e.target.value))}
                     />
                   </div>
@@ -737,7 +758,7 @@ export function StatusBadge() {
                       onClick={() => setFollowCursor((v) => !v)}
                     >
                       <span className="toggle-dot" aria-hidden="true" />
-                      <span>3D 视差</span>
+                      <span>{t.studio.parallaxToggle}</span>
                     </button>
                     <button
                       type="button"
@@ -745,7 +766,7 @@ export function StatusBadge() {
                       onClick={() => setLoopOneShot((v) => !v)}
                     >
                       <span className="toggle-dot" aria-hidden="true" />
-                      <span>单次循环</span>
+                      <span>{t.studio.loopToggle}</span>
                     </button>
                   </div>
                 </div>
@@ -757,16 +778,22 @@ export function StatusBadge() {
         {/* Section 3: Centered Cross-Platform Integration & Specs */}
         <section id="code" className="code-section">
           <div className="section-head centered">
-            <div className="eyebrow">Cross-Platform Integration</div>
-            <h2 className="section-h2">一份 <em>.riv</em>，全端接入</h2>
+            <div className="eyebrow">{t.code.eyebrow}</div>
+            <h2 className="section-h2">
+              {t.code.titleBefore}
+              <em>{t.code.titleAccent}</em>
+              {t.code.titleAfter}
+            </h2>
             <p className="section-lede">
-              同一份签名版 <code>sq_palma.riv</code> 驱动 React、Vue、Web Component 与 iOS / Android / Flutter / React Native。
+              {t.code.ledeBefore}
+              <code>sq_palma.riv</code>
+              {t.code.ledeAfter}
             </p>
           </div>
 
           <div className="code-card">
             <div className="code-card-head">
-              <div className="code-tabs" role="tablist" aria-label="接入平台切换">
+              <div className="code-tabs" role="tablist" aria-label={t.code.tabsAria}>
                 <button
                   type="button"
                   role="tab"
@@ -774,7 +801,7 @@ export function StatusBadge() {
                   className={`code-tab ${docTab === "react" ? "active" : ""}`}
                   onClick={() => setDocTab("react")}
                 >
-                  React
+                  {t.code.tabReact}
                 </button>
                 <button
                   type="button"
@@ -783,7 +810,7 @@ export function StatusBadge() {
                   className={`code-tab ${docTab === "vercel" ? "active" : ""}`}
                   onClick={() => setDocTab("vercel")}
                 >
-                  Vercel AI
+                  {t.code.tabVercel}
                 </button>
                 <button
                   type="button"
@@ -792,7 +819,7 @@ export function StatusBadge() {
                   className={`code-tab ${docTab === "vue" ? "active" : ""}`}
                   onClick={() => setDocTab("vue")}
                 >
-                  Vue
+                  {t.code.tabVue}
                 </button>
                 <button
                   type="button"
@@ -801,7 +828,7 @@ export function StatusBadge() {
                   className={`code-tab ${docTab === "web" ? "active" : ""}`}
                   onClick={() => setDocTab("web")}
                 >
-                  HTML · Svelte
+                  {t.code.tabWeb}
                 </button>
                 <button
                   type="button"
@@ -810,7 +837,7 @@ export function StatusBadge() {
                   className={`code-tab ${docTab === "native" ? "active" : ""}`}
                   onClick={() => setDocTab("native")}
                 >
-                  iOS · Android · Flutter
+                  {t.code.tabNative}
                 </button>
                 <button
                   type="button"
@@ -819,19 +846,19 @@ export function StatusBadge() {
                   className={`code-tab ${docTab === "props" ? "active" : ""}`}
                   onClick={() => setDocTab("props")}
                 >
-                  API 速查
+                  {t.code.tabProps}
                 </button>
               </div>
 
               <div className="code-head-actions">
                 <a
                   className="btn-outline"
-                  href="/sq_palma.riv"
+                  href={`${import.meta.env.BASE_URL}sq_palma.riv`}
                   download="sq_palma.riv"
-                  title="下载签名版跨平台 sq_palma.riv"
+                  title={t.code.downloadRivTitle}
                 >
                   <Download size={13} />
-                  <span>下载 sq_palma.riv</span>
+                  <span>{t.code.downloadRiv}</span>
                 </a>
                 {docTab !== "props" ? (
                   <button
@@ -844,14 +871,18 @@ export function StatusBadge() {
                     ) : (
                       <Copy size={13} />
                     )}
-                    <span>{copiedId === "snippet" ? "已复制" : `复制 ${activeDocFile}`}</span>
+                    <span>
+                      {copiedId === "snippet"
+                        ? t.code.copied
+                        : `${t.code.copyPrefix} ${activeDocFile}`}
+                    </span>
                   </button>
                 ) : null}
               </div>
             </div>
 
             {docTab === "native" ? (
-              <div className="native-subtabs" role="tablist" aria-label="原生平台切换">
+              <div className="native-subtabs" role="tablist" aria-label={t.code.nativeTabsAria}>
                 {(
                   [
                     { id: "swiftui", label: "SwiftUI" },
@@ -882,10 +913,10 @@ export function StatusBadge() {
                 <table className="api-table">
                   <thead>
                     <tr>
-                      <th>Prop</th>
-                      <th>类型</th>
-                      <th>默认值</th>
-                      <th>说明</th>
+                      <th>{t.code.tableHeaders[0]}</th>
+                      <th>{t.code.tableHeaders[1]}</th>
+                      <th>{t.code.tableHeaders[2]}</th>
+                      <th>{t.code.tableHeaders[3]}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -893,71 +924,71 @@ export function StatusBadge() {
                       <td><code>state</code></td>
                       <td><code>PalmaState</code></td>
                       <td><code>&quot;idle&quot;</code></td>
-                      <td>10 种 AI / Agent 语义状态</td>
+                      <td>{t.code.propDescs.state}</td>
                     </tr>
                     <tr>
                       <td><code>material</code></td>
                       <td><code>PalmaMaterial</code></td>
                       <td><code>&quot;thermal&quot;</code></td>
-                      <td>15 套实时材质预设</td>
+                      <td>{t.code.propDescs.material}</td>
                     </tr>
                     <tr>
                       <td><code>color</code></td>
                       <td><code>string</code></td>
                       <td><code>&quot;#E7E8E2&quot;</code></td>
-                      <td>可改色材质的 hex 主色调</td>
+                      <td>{t.code.propDescs.color}</td>
                     </tr>
                     <tr>
                       <td><code>intensity</code></td>
                       <td><code>number</code></td>
                       <td><code>0.65</code></td>
-                      <td>语义强度 / 动作节奏（0–1）</td>
+                      <td>{t.code.propDescs.intensity}</td>
                     </tr>
                     <tr>
                       <td><code>size</code></td>
                       <td><code>number</code></td>
                       <td><code>96</code></td>
-                      <td>正方形渲染尺寸（px）</td>
+                      <td>{t.code.propDescs.size}</td>
                     </tr>
                     <tr>
                       <td><code>followCursor</code></td>
                       <td><code>boolean</code></td>
                       <td><code>true</code></td>
-                      <td>鼠标 3D 视差与热成像涟漪</td>
+                      <td>{t.code.propDescs.followCursor}</td>
                     </tr>
                     <tr>
                       <td><code>freezeWhenIdle</code></td>
                       <td><code>boolean</code></td>
                       <td><code>true</code></td>
-                      <td>空闲/离屏冻结快照并释放 WebGL</td>
+                      <td>{t.code.propDescs.freezeWhenIdle}</td>
                     </tr>
                     <tr>
                       <td><code>loopOneShot</code></td>
                       <td><code>boolean</code></td>
                       <td><code>false</code></td>
-                      <td>循环演示单次动作（done / error）</td>
+                      <td>{t.code.propDescs.loopOneShot}</td>
                     </tr>
                     <tr>
                       <td><code>rivSrc</code></td>
                       <td><code>string | null</code></td>
-                      <td>内置签名 <code>.riv</code></td>
-                      <td>默认启用原生 Rive GPU Canvas；传 <code>null</code> 切换 HBIN</td>
+                      <td><code>{t.code.defaultRiv}</code></td>
+                      <td>{t.code.propDescs.rivSrc}</td>
                     </tr>
                     <tr>
                       <td><code>hbinSrc</code></td>
                       <td><code>string</code></td>
-                      <td>内置资源</td>
-                      <td>可选：自定义 <code>hand.hbin</code> 地址</td>
+                      <td><code>{t.code.defaultBundled}</code></td>
+                      <td>{t.code.propDescs.hbinSrc}</td>
                     </tr>
                   </tbody>
                 </table>
                 <div className="api-notes">
                   <div>
-                    <strong>10 状态：</strong>
+                    <strong>{t.code.statesNoteLabel}</strong>
                     {PALMA_STATES.map((s) => s.id).join(" · ")}
                   </div>
                   <div>
-                    <strong>15 材质：</strong>
+                    <strong>{t.code.materialsNoteLabel}</strong>
                     {PALMA_MATERIALS.map((m) => m.id).join(" · ")}
                   </div>
                 </div>
@@ -965,40 +996,27 @@ export function StatusBadge() {
             )}
 
             <div className="metrics-bar">
-              <div className="metric-cell">
-                <div className="metric-val">838 KB</div>
-                <div className="metric-key">签名 sq_palma.riv 全量包</div>
-              </div>
-              <div className="metric-cell">
-                <div className="metric-val">8,652 tris</div>
-                <div className="metric-key">20 骨骼平滑拓扑</div>
-              </div>
-              <div className="metric-cell">
-                <div className="metric-val">0 Three.js</div>
-                <div className="metric-key">纯 Rive GPU Canvas</div>
-              </div>
-              <div className="metric-cell">
-                <div className="metric-val">7 端全覆盖</div>
-                <div className="metric-key">Web / Vue / 原生 / Flutter</div>
-              </div>
+              {t.code.metrics.map((metric) => (
+                <div className="metric-cell" key={metric.value}>
+                  <div className="metric-val">{metric.value}</div>
+                  <div className="metric-key">{metric.label}</div>
+                </div>
+              ))}
             </div>
           </div>
         </section>
 
         {/* Section 4: Quiet Editorial Course Section */}
         <section id="course" className="course-section">
-          <div className="eyebrow">Rive 零基础中文系列课</div>
-          <h2 className="course-h2">想从零做出这套 Rive 3D 着色器与交互组件？</h2>
-          <p className="course-lede">
-            SQ-Palma 是系列课的开源实战工程，完整覆盖从零基础状态机到
-            AnimaScript 与 WGSL 自定义着色器的全端落地链路。
-          </p>
+          <div className="eyebrow">{t.course.eyebrow}</div>
+          <h2 className="course-h2">{t.course.title}</h2>
+          <p className="course-lede">{t.course.lede}</p>
 
           <div className="course-grid">
-            {COURSE_MODULES.map((mod) => (
+            {t.course.modules.map((mod, idx) => (
               <div
                 key={mod.step}
-                className={`course-card ${mod.featured ? "featured" : ""}`}
+                className={`course-card ${idx === 0 ? "featured" : ""}`}
               >
                 <span className="course-step">{mod.step}</span>
                 <div className="course-card-title">{mod.title}</div>
@@ -1014,7 +1032,7 @@ export function StatusBadge() {
               target="_blank"
               rel="noreferrer"
             >
-              <span>查看课程大纲</span>
+              <span>{t.course.cta}</span>
               <ArrowUpRight size={15} />
             </a>
           </div>
@@ -1025,24 +1043,24 @@ export function StatusBadge() {
       <footer className="footer">
         <div className="footer-inner">
           <div className="footer-left">
-            <span>SQ-Palma · Built with Rive</span>
+            <span>{t.footer.builtWith}</span>
             <span className="footer-sep" aria-hidden="true">
               /
             </span>
             <span className="footer-engine">
-              {engineMode === "rive" ? "Signed Rive (.riv)" : "Live HBIN Preview"}
+              {engineMode === "rive" ? t.footer.engineRive : t.footer.engineHbin}
             </span>
           </div>
 
           <div className="footer-links">
-            <a href="#demo">演示</a>
-            <a href="#studio">实验室</a>
-            <a href="#code">接入文档</a>
+            <a href="#demo">{t.footer.demo}</a>
+            <a href="#studio">{t.footer.studio}</a>
+            <a href="#code">{t.footer.docs}</a>
             <a href={GITHUB_URL} target="_blank" rel="noreferrer">
-              GitHub
+              {t.footer.github}
             </a>
             <a href={COURSE_URL} target="_blank" rel="noreferrer">
-              Rive 中文系列课
+              {t.footer.course}
             </a>
           </div>
         </div>

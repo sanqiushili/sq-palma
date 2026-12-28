@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://sanqiushili.github.io/sq-palma/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sanqiushili.github.io/sq-palma/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sanqiushili.github.io/sq-palma/?lang=zh-CN" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://sanqiushili.github.io/sq-palma/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://sanqiushili.github.io/sq-palma/?lang=ko" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://sanqiushili.github.io/sq-palma/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://sanqiushili.github.io/sq-palma/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sanqiushili.github.io/sq-palma/" />
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

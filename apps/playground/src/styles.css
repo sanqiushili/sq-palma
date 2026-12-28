@@ -116,7 +116,42 @@ input:focus-visible {
 .topbar-nav {
   display: inline-flex;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
+}
+
+.lang-select-wrap {
+  height: 28px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--muted);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  transition: background 0.14s ease, color 0.14s ease;
+  flex-shrink: 0;
+}
+
+.lang-select-wrap:hover {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.lang-select {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  padding: 0;
+}
+
+.lang-select-wrap:focus-within {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 
 .nav-link {
@@ -867,15 +902,16 @@ input:focus-visible {
 .mat-btn {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 1px;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
   padding: 7px 10px;
   border: 0;
   border-radius: 8px;
   background: #ffffff;
   color: var(--muted);
   box-shadow: inset 0 0 0 1px var(--line);
-  text-align: left;
+  text-align: center;
   transition: background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
 }
 

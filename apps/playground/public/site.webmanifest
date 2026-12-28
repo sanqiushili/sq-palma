@@ -1,0 +1,16 @@
+{
+  "name": "SQ-Palma",
+  "short_name": "SQ-Palma",
+  "description": "Cross-platform 3D hand state components for AI agents, built with Rive GPU Canvas, AnimaScript, and WGSL.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
