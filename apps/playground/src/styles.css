@@ -1452,8 +1452,20 @@ input:focus-visible {
   gap: 18px;
 }
 
-.footer-links a:hover {
+.footer-links a:hover,
+.footer-credit-link:hover {
   color: var(--ink);
+}
+
+.footer-credit-link {
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+  transition: color 0.14s ease, text-decoration-color 0.14s ease;
+}
+
+.footer-credit-link:hover {
+  text-decoration-color: var(--ink);
 }
 
 /* -------------------------------------------------------------------------- */

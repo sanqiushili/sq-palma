@@ -29,6 +29,7 @@ import {
 
 const COURSE_URL = "https://rivecn.com/courses";
 const GITHUB_URL = "https://github.com/sanqiushili/sq-palma";
+const AUTHOR_URL = "https://sqsl.art";
 
 const SWATCHES = [
   { hex: "#2AC9FF", name: "#2AC9FF" },
@@ -1047,7 +1048,17 @@ export function StatusBadge() {
       <footer className="footer">
         <div className="footer-inner">
           <div className="footer-left">
-            <span>{t.footer.builtWith}</span>
+            <span>
+              {t.footer.builtWith} · Present by{" "}
+              <a
+                className="footer-credit-link"
+                href={AUTHOR_URL}
+                target="_blank"
+                rel="noreferrer"
+              >
+                三秋十李Sergio
+              </a>
+            </span>
           </div>
 
           <div className="footer-links">
