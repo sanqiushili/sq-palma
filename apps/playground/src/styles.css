@@ -731,19 +731,11 @@ input:focus-visible {
 }
 
 .stage-dots {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-  background-image: radial-gradient(#d4d4d4 1px, transparent 1px);
-  background-size: 18px 18px;
-  -webkit-mask-image: radial-gradient(circle at 50% 48%, #000 18%, transparent 74%);
-  mask-image: radial-gradient(circle at 50% 48%, #000 18%, transparent 74%);
+  display: none;
 }
 
 .stage-card.light .stage-dots {
-  opacity: 0.72;
+  opacity: 0;
 }
 
 .stage-topbar {
