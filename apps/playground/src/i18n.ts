@@ -95,7 +95,8 @@ export interface LocaleMessages {
     titleAccent: string;
     titleLine2After: string;
     subBeforeRive: string;
-    subAfterRive: string;
+    subLine1AfterRive: string;
+    subLine2: string;
     copyInstallAria: string;
     togglePkgTitle: string;
     ctaStudio: string;
@@ -237,11 +238,12 @@ export const MESSAGES: Record<Locale, LocaleMessages> = {
       titleAccent: "gesture",
       titleLine2After: " and warmth",
       subBeforeRive: "A 100% ",
-      subAfterRive:
-        " (GPU Canvas · AnimaScript · WGSL) 3D right-hand state library for AI agents. One rig, 10 blended states, 15 shader materials.",
+      subLine1AfterRive:
+        " (GPU Canvas · AnimaScript · WGSL) 3D right-hand state library for AI agents.",
+      subLine2: "One rig, 10 blended states, 15 shader materials.",
       copyInstallAria: "Copy install command",
       togglePkgTitle: "Switch npm / pnpm",
-      ctaStudio: "Explore Studio",
+      ctaStudio: "Free & Open Source",
       pillStageAria: "AI status pill preview",
       pauseLabel: "Pause auto-cycle",
       playLabel: "Resume auto-cycle",
@@ -251,7 +253,7 @@ export const MESSAGES: Record<Locale, LocaleMessages> = {
       toDarkTitle: "Dark stage",
       pillAdvanceTitle: "Click to advance state",
       pillTabsAria: "Switch preview state",
-      courseLink: "Open-source flagship project for the Rive Chinese Series Course",
+      courseLink: "RiveCN Open-Source Flagship Project",
     },
     studio: {
       ariaLabel: "3D material and gesture studio",
@@ -284,7 +286,7 @@ export const MESSAGES: Record<Locale, LocaleMessages> = {
       titleBefore: "One ",
       titleAccent: ".riv",
       titleAfter: ", every platform",
-      ledeBefore: "A single signed ",
+      ledeBefore: "A single ",
       ledeAfter:
         " powers React, Vue, Web Components, and iOS, Android, Flutter, and React Native.",
       tabsAria: "Integration platform tabs",
@@ -317,7 +319,7 @@ export const MESSAGES: Record<Locale, LocaleMessages> = {
       statesNoteLabel: "10 states: ",
       materialsNoteLabel: "15 materials: ",
       metrics: [
-        { value: "838 KB", label: "Signed sq_palma.riv bundle" },
+        { value: "838 KB", label: "sq_palma.riv full bundle" },
         { value: "8,652 tris", label: "20-bone smooth rig" },
         { value: "0 Three.js", label: "Pure Rive GPU Canvas" },
         { value: "7 platforms", label: "Web / Vue / Native / Flutter" },
@@ -342,8 +344,8 @@ export const MESSAGES: Record<Locale, LocaleMessages> = {
     },
     course: {
       eyebrow: "Rive Chinese Series Course",
-      title: "Want to build these Rive 3D shaders from scratch?",
-      lede: "SQ-Palma is the open-source capstone of the course — covering state machines, Data Binding, AnimaScript, and custom WGSL shaders.",
+      title: "Want to learn how to use Rive?",
+      lede: "SQ-Palma is the open-source capstone of the course — covering state machines, Data Binding, scripting, and AI-assisted workflows.",
       cta: "View Curriculum",
       modules: [
         {
@@ -353,13 +355,13 @@ export const MESSAGES: Record<Locale, LocaleMessages> = {
         },
         {
           step: "02",
-          title: "AnimaScript (Wasm)",
-          desc: "Load a single skeletal rig, blend poses with quaternion crossfades, and drive live interaction.",
+          title: "Data Binding",
+          desc: "Drive animations and real-time interactions with Rive's next-generation data system.",
         },
         {
           step: "03",
-          title: "Custom WGSL Shaders",
-          desc: "Author all 15 tactile materials from scratch — thermal, frosted jelly, glitter, toon ink, and more.",
+          title: "AI Collaboration",
+          desc: "Build complete Rive assets with AI and fine-tune every detail visually in the editor.",
         },
       ],
     },
@@ -463,10 +465,10 @@ export const MESSAGES: Record<Locale, LocaleMessages> = {
     nav: {
       ariaLabel: "主导航",
       demo: "演示",
-      studio: "实验室",
+      studio: "游乐场",
       integration: "接入",
       github: "GitHub",
-      course: "Rive 中文课",
+      course: "Rive 系列课",
       languageLabel: "选择语言",
     },
     hero: {
@@ -475,11 +477,12 @@ export const MESSAGES: Record<Locale, LocaleMessages> = {
       titleAccent: "手势",
       titleLine2After: "与温度",
       subBeforeRive: "100% 基于 ",
-      subAfterRive:
-        "（GPU Canvas · AnimaScript · WGSL）的 3D 右手 AI 状态组件库。单骨骼 10 大状态丝滑融合，15 套材质一键换肤。",
+      subLine1AfterRive:
+        "（GPU Canvas · AnimaScript · WGSL）的 3D 右手 AI 状态组件库。",
+      subLine2: "单骨骼 10 大状态丝滑融合，15 套材质一键换肤。",
       copyInstallAria: "复制安装命令",
       togglePkgTitle: "切换 npm / pnpm",
-      ctaStudio: "材质实验室",
+      ctaStudio: "免费开源",
       pillStageAria: "AI 状态胶囊演示",
       pauseLabel: "暂停自动切换",
       playLabel: "继续自动切换",
@@ -489,11 +492,11 @@ export const MESSAGES: Record<Locale, LocaleMessages> = {
       toDarkTitle: "深色背景",
       pillAdvanceTitle: "点击切换下一个状态",
       pillTabsAria: "切换展示状态",
-      courseLink: "《Rive 零基础中文系列课》开源标杆项目",
+      courseLink: "RiveCN 开源标杆项目",
     },
     studio: {
       ariaLabel: "3D 材质与姿态实验室",
-      eyebrow: "实验室",
+      eyebrow: "游乐场",
       titleBefore: "全部 10 种状态与 15 套",
       titleAccent: "材质",
       titleAfter: "",
@@ -522,7 +525,7 @@ export const MESSAGES: Record<Locale, LocaleMessages> = {
       titleBefore: "一份 ",
       titleAccent: ".riv",
       titleAfter: "，全端接入",
-      ledeBefore: "同一份签名版 ",
+      ledeBefore: "同一份 ",
       ledeAfter: " 驱动 React、Vue、Web Component 与 iOS / Android / Flutter / React Native。",
       tabsAria: "接入平台切换",
       nativeTabsAria: "原生平台切换",
@@ -554,7 +557,7 @@ export const MESSAGES: Record<Locale, LocaleMessages> = {
       statesNoteLabel: "10 种状态：",
       materialsNoteLabel: "15 套材质：",
       metrics: [
-        { value: "838 KB", label: "签名 sq_palma.riv 全量包" },
+        { value: "838 KB", label: "sq_palma.riv 全量包" },
         { value: "8,652 tris", label: "20 骨骼平滑拓扑" },
         { value: "0 Three.js", label: "纯 Rive GPU Canvas" },
         { value: "7 端覆盖", label: "Web / Vue / 原生 / Flutter" },
@@ -573,8 +576,8 @@ export const MESSAGES: Record<Locale, LocaleMessages> = {
     },
     course: {
       eyebrow: "Rive 零基础中文系列课",
-      title: "想从零做出这套 Rive 3D 着色器与交互组件？",
-      lede: "SQ-Palma 是系列课的开源实战工程，完整覆盖从零基础状态机到 AnimaScript 与 WGSL 自定义着色器的全端落地链路。",
+      title: "想学会怎么用 Rive？",
+      lede: "SQ-Palma 是系列课的开源工程项目，完整覆盖从零基础状态机到数据绑定、脚本、AI 协作的全流程课程。",
       cta: "查看课程大纲",
       modules: [
         {
@@ -584,13 +587,13 @@ export const MESSAGES: Record<Locale, LocaleMessages> = {
         },
         {
           step: "02",
-          title: "AnimaScript (Wasm)",
-          desc: "使用新一代脚本系统驱动单骨骼加载、四元数融合与实时交互。",
+          title: "数据绑定",
+          desc: "使用新一代数据系统驱动动画与实时交互。",
         },
         {
           step: "03",
-          title: "WGSL 自定义着色器",
-          desc: "亲手编写热成像、磨砂果冻、星闪、卡通描边等 15 套设计师级实时材质。",
+          title: "AI 协作",
+          desc: "使用 AI 搭建全套 Rive 资产，并支持手动在可视化编辑器中微调",
         },
       ],
     },
@@ -599,10 +602,10 @@ export const MESSAGES: Record<Locale, LocaleMessages> = {
       engineRive: "原生签名 Rive (.riv)",
       engineHbin: "实时 HBIN 预览",
       demo: "演示",
-      studio: "实验室",
+      studio: "游乐场",
       docs: "接入文档",
       github: "GitHub",
-      course: "Rive 中文系列课",
+      course: "Rive 系列课",
     },
     states: {
       idle: {
@@ -706,11 +709,12 @@ export const MESSAGES: Record<Locale, LocaleMessages> = {
       titleAccent: "しぐさ",
       titleLine2After: " と温度を",
       subBeforeRive: "100% ",
-      subAfterRive:
-        "（GPU Canvas・AnimaScript・WGSL）製の 3D 右手 AI 状態ライブラリ。単一リグで 10 状態を滑らかに補間し、15 種類のマテリアルを瞬時に切替。",
+      subLine1AfterRive:
+        "（GPU Canvas・AnimaScript・WGSL）製の 3D 右手 AI 状態ライブラリ。",
+      subLine2: "単一リグで 10 状態を滑らかに補間し、15 種類のマテリアルを瞬時に切替。",
       copyInstallAria: "インストールコマンドをコピー",
       togglePkgTitle: "npm / pnpm を切替",
-      ctaStudio: "スタジオを見る",
+      ctaStudio: "無料・OSS",
       pillStageAria: "AI ステータスピル表示",
       pauseLabel: "自動切替を一時停止",
       playLabel: "自動切替を再開",
@@ -720,7 +724,7 @@ export const MESSAGES: Record<Locale, LocaleMessages> = {
       toDarkTitle: "ダーク背景",
       pillAdvanceTitle: "クリックで次の状態へ",
       pillTabsAria: "表示状態を切替",
-      courseLink: "Rive 中国語シリーズ講座のオープンソース実例",
+      courseLink: "RiveCN オープンソース代表プロジェクト",
     },
     studio: {
       ariaLabel: "3D マテリアル・ジェスチャースタジオ",
@@ -937,11 +941,12 @@ export const MESSAGES: Record<Locale, LocaleMessages> = {
       titleAccent: "손짓",
       titleLine2After: "과 온기를",
       subBeforeRive: "100% ",
-      subAfterRive:
-        "(GPU Canvas · AnimaScript · WGSL) 기반 3D 오른손 AI 상태 라이브러리. 단일 리그, 10가지 자연스러운 상태 전환, 15가지 셰이더.",
+      subLine1AfterRive:
+        "(GPU Canvas · AnimaScript · WGSL) 기반 3D 오른손 AI 상태 라이브러리.",
+      subLine2: "단일 리그, 10가지 자연스러운 상태 전환, 15가지 셰이더.",
       copyInstallAria: "설치 명령 복사",
       togglePkgTitle: "npm / pnpm 전환",
-      ctaStudio: "스튜디오 보기",
+      ctaStudio: "무료 오픈소스",
       pillStageAria: "AI 상태 알약 미리보기",
       pauseLabel: "자동 전환 일시정지",
       playLabel: "자동 전환 재개",
@@ -951,7 +956,7 @@ export const MESSAGES: Record<Locale, LocaleMessages> = {
       toDarkTitle: "어두운 배경",
       pillAdvanceTitle: "클릭하여 다음 상태로 전환",
       pillTabsAria: "미리보기 상태 선택",
-      courseLink: "Rive 중국어 시리즈 강의 오픈소스 대표 프로젝트",
+      courseLink: "RiveCN 오픈소스 대표 프로젝트",
     },
     studio: {
       ariaLabel: "3D 머티리얼 및 제스처 스튜디오",
@@ -1168,11 +1173,12 @@ export const MESSAGES: Record<Locale, LocaleMessages> = {
       titleAccent: "gesto",
       titleLine2After: " táctil y vivo",
       subBeforeRive: "Librería 3D de mano derecha para agentes de IA 100% con ",
-      subAfterRive:
-        " (GPU Canvas · AnimaScript · WGSL). Un solo rig, 10 estados fluidos y 15 shaders.",
+      subLine1AfterRive:
+        " (GPU Canvas · AnimaScript · WGSL).",
+      subLine2: "Un solo rig, 10 estados fluidos y 15 shaders.",
       copyInstallAria: "Copiar comando de instalación",
       togglePkgTitle: "Cambiar npm / pnpm",
-      ctaStudio: "Abrir Estudio",
+      ctaStudio: "Código abierto gratis",
       pillStageAria: "Vista previa de píldora de estado IA",
       pauseLabel: "Pausar rotación",
       playLabel: "Reanudar rotación",
@@ -1182,7 +1188,7 @@ export const MESSAGES: Record<Locale, LocaleMessages> = {
       toDarkTitle: "Fondo oscuro",
       pillAdvanceTitle: "Haz clic para cambiar de estado",
       pillTabsAria: "Cambiar estado de vista previa",
-      courseLink: "Proyecto insignia de código abierto del curso de Rive en chino",
+      courseLink: "Proyecto insignia de código abierto de RiveCN",
     },
     studio: {
       ariaLabel: "Estudio 3D de materiales y gestos",
@@ -1400,11 +1406,12 @@ export const MESSAGES: Record<Locale, LocaleMessages> = {
       titleAccent: "geste",
       titleLine2After: " vivant et chaleureux",
       subBeforeRive: "Bibliothèque 3D de main droite 100 % ",
-      subAfterRive:
-        " (GPU Canvas · AnimaScript · WGSL) pour agents IA. Un seul rig, 10 états fluides, 15 shaders.",
+      subLine1AfterRive:
+        " (GPU Canvas · AnimaScript · WGSL) pour agents IA.",
+      subLine2: "Un seul rig, 10 états fluides, 15 shaders.",
       copyInstallAria: "Copier la commande d’installation",
       togglePkgTitle: "Basculer npm / pnpm",
-      ctaStudio: "Ouvrir le Studio",
+      ctaStudio: "Open source gratuit",
       pillStageAria: "Aperçu de la pilule d’état IA",
       pauseLabel: "Mettre en pause",
       playLabel: "Reprendre la rotation",
@@ -1414,7 +1421,7 @@ export const MESSAGES: Record<Locale, LocaleMessages> = {
       toDarkTitle: "Fond sombre",
       pillAdvanceTitle: "Cliquer pour l’état suivant",
       pillTabsAria: "Choisir l’état affiché",
-      courseLink: "Projet open source phare du cours Rive en chinois",
+      courseLink: "Projet open source phare de RiveCN",
     },
     studio: {
       ariaLabel: "Studio 3D matériaux et gestes",

@@ -4,7 +4,6 @@ import {
   PALMA_STATES,
   PalmaHand,
   webglBudget,
-  type PalmaEngineMode,
   type PalmaMaterial,
   type PalmaState,
 } from "sq-palma/react";
@@ -72,7 +71,6 @@ export default function App() {
   const [material, setMaterial] = useState<PalmaMaterial>("sunset");
   const [color, setColor] = useState<string>("#FF8A24");
   const [stageTheme, setStageTheme] = useState<"dark" | "light">("light");
-  const [engineMode, setEngineMode] = useState<PalmaEngineMode>("hbin-preview");
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   // Hero floating AI status pill state
@@ -426,7 +424,9 @@ export function StatusBadge() {
           <p className="hero-sub">
             {t.hero.subBeforeRive}
             <strong>Rive</strong>
-            {t.hero.subAfterRive}
+            {t.hero.subLine1AfterRive}
+            <br />
+            {t.hero.subLine2}
           </p>
 
           <div className="hero-actions">
@@ -464,7 +464,12 @@ export function StatusBadge() {
               </button>
             </div>
 
-            <a className="btn-primary" href="#studio">
+            <a
+              className="btn-primary"
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noreferrer"
+            >
               {t.hero.ctaStudio}
             </a>
           </div>
@@ -509,7 +514,6 @@ export function StatusBadge() {
                   freezeWhenIdle={false}
                   loopOneShot={false}
                   ariaLabel={t.states[heroState].name}
-                  onEngineChange={setEngineMode}
                 />
               </span>
               <span
@@ -609,15 +613,15 @@ export function StatusBadge() {
                     aria-label={
                       stageTheme === "dark" ? t.studio.toLightAria : t.studio.toDarkAria
                     }
+                    title={
+                      stageTheme === "dark" ? t.studio.toLightAria : t.studio.toDarkAria
+                    }
                   >
                     {stageTheme === "dark" ? (
                       <Sun size={13} />
                     ) : (
                       <Moon size={13} />
                     )}
-                    <span>
-                      {stageTheme === "dark" ? t.studio.toLightBtn : t.studio.toDarkBtn}
-                    </span>
                   </button>
                 </div>
 
@@ -1044,12 +1048,6 @@ export function StatusBadge() {
         <div className="footer-inner">
           <div className="footer-left">
             <span>{t.footer.builtWith}</span>
-            <span className="footer-sep" aria-hidden="true">
-              /
-            </span>
-            <span className="footer-engine">
-              {engineMode === "rive" ? t.footer.engineRive : t.footer.engineHbin}
-            </span>
           </div>
 
           <div className="footer-links">
